@@ -94,8 +94,8 @@ class  Beam:
         ビーム画像Surfaceを生成する
         引数 bird：ビームを放つこうかとん（Birdインスタンス）
         """
-        self.img = pg.image.load(f"fig/beam.png")  # Surface
-        self.rct = self.img.get_rect()  # Rect
+        self.img = pg.image.load(f"fig/beam.png")  # Surfaceの作成
+        self.rct = self.img.get_rect()  # Rectを取得
         self.rct.centery = bird.rct.centery  # ビームの中心縦座標 = こうかとんの中心縦座標
         self.rct.left = bird.rct.right  # ビームの左座標 = こうかとんの右座標
         self.vx, self.vy = +5, 0
@@ -143,14 +143,14 @@ class Bomb:
 
 class Score:
     def __init__(self):
-        # font
+        # フォントの設定
         try:
             self.fonto = pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
         except:
             self.fonto = pg.font.Font(None, 30)
 
         self.val = 0
-        self.color = (0, 0, 255) #blue
+        self.color = (0, 0, 255) #フォントの色
         self.img = self.fonto.render(f"スコア ：{self.val}", True, self.color)
 
         # 初期位置
@@ -158,11 +158,10 @@ class Score:
         self.rct.topleft = (100, 50)
 
     def add(self, amount = 1):
-        # score加算
+        # scoreの加算
         self.val += amount
 
     def update(self, screen):
-        # update
         self.img = self.fonto.render(f"スコア ：{self.val}", True, self.color)
         screen.blit(self.img, self.rct)  
 
